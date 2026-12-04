@@ -8,8 +8,8 @@ export const profile: Profile = {
   bio: "Building production-grade web and mobile applications, distributed backend systems, and AI-integrated platforms.",
 
   photos: [
-    "/assets/photos/photo1.jpg",
     "/assets/photos/photo2.jpg",
+    "/assets/photos/photo1.jpg",
   ],
   avatarUrl: "/assets/photos/photo1.jpg",
 
@@ -104,9 +104,9 @@ export const profile: Profile = {
 
   experience: [
     {
-      role: "Team Leader & Lead Software Architect",
+      role: "Team Leader",
       org: "INSA — Cyber Talent Development Track",
-      period: "Jul 2024 – Present",
+      period: "Jul 2026 – Present",
       location: "Addis Ababa, Ethiopia",
       points: [
         "Lead software engineering and architectural initiatives under Ethiopia's national Cyber Talent Development Track.",
@@ -117,7 +117,7 @@ export const profile: Profile = {
     {
       role: "Space Systems Researcher & Project Fellow",
       org: "SSGI — EthioSpace Kids Club",
-      period: "Jul 2024 – Present",
+      period: "Jul 2025 – Present",
       location: "Ethiopian Science Museum, Addis Ababa",
       points: [
         "Conduct research and practical projects in rocketry, UAV systems, GIS, and observational astronomy.",
@@ -138,7 +138,7 @@ export const profile: Profile = {
     {
       school: "Addis Ababa Science and Technology University",
       degree: "B.S. in Software Engineering",
-      period: "Sep 2023 – Jun 2027",
+      period: "Sep 2024 – Jun 2029",
       details: "Third-year student focused on software architecture, distributed systems, and modern web engineering.",
     },
     {
