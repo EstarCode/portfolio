@@ -134,10 +134,10 @@ export const profile: Profile = {
       ],
     },
     {
-      role: "Space Systems Researcher & Project Fellow",
+      role: "Youth Researcher & Project Fellow",
       org: "SSGI — EthioSpace Kids Club",
       period: "Jul 2025 – Present",
-      location: "Ethiopian Science Museum, Addis Ababa",
+      location: "Addis Ababa, Ethiopia",
       points: [
         "Conduct research and practical projects in rocketry, UAV systems, GIS, and observational astronomy.",
         "Presented aerospace engineering prototypes at STRIDE Expo (Ethiopian Science Museum) for the Ministry of Innovation and Technology.",
