@@ -104,6 +104,15 @@ export const profile: Profile = {
 
   experience: [
     {
+      role: "Django Mentor",
+      org: "GDG on Campus, AASTU",
+      period: "Oct 2026 – Present",
+      points: [
+        "Mentor 42+ students in Python and Django through online instruction and hands-on practical sessions.",
+        "Explain backend development, database integration, application architecture, and debugging through in-person practical hands-on exercises and online sessions.",
+      ],
+    },
+    {
       role: "Team Leader",
       org: "INSA — Cyber Talent Development Track",
       period: "Jul 2026 – Present",
@@ -115,6 +124,16 @@ export const profile: Profile = {
       ],
     },
     {
+      role: "Intern",
+      org: "iCog Labs",
+      period: "Nov 2025 – Present",
+      location: "Addis Ababa, Ethiopia",
+      points: [
+        "Participated in a technical internship at iCog Labs, gaining exposure to research-oriented computing and advanced technology initiatives.",
+        "Joined the Quantum Computing team to explore quantum computing concepts and participate in collaborative technical activities.",
+      ],
+    },
+    {
       role: "Space Systems Researcher & Project Fellow",
       org: "SSGI — EthioSpace Kids Club",
       period: "Jul 2025 – Present",
@@ -123,6 +142,24 @@ export const profile: Profile = {
         "Conduct research and practical projects in rocketry, UAV systems, GIS, and observational astronomy.",
         "Presented aerospace engineering prototypes at STRIDE Expo (Ethiopian Science Museum) for the Ministry of Innovation and Technology.",
         "Collaborated with the Future African Space Explorers STEM Academy (FASESA) on payload analysis and space science outreach.",
+      ],
+    },
+    {
+      role: "Generative AI Track Lead",
+      org: "The Incubator Hub",
+      period: "Sep 2026 – Dec 2026",
+      points: [
+        "Led a team of 20+ members in the Generative AI track.",
+        "Led the collaborative development of CampusMind AI, coordinating team contributions and project activities.",
+      ],
+    },
+    {
+      role: "Project Team Lead",
+      org: "INSA Cyber Talent Program",
+      period: "Oct 2025 – May 2026",
+      points: [
+        "Led a five-member team in designing and developing the EthioFarm mobile application.",
+        "Coordinated team responsibilities, development activities, and project execution.",
       ],
     },
   ],
