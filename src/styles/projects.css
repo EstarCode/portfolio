@@ -259,6 +259,12 @@
   }
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .project-link {
+    min-height: 36px;
+  }
+}
+
 .project-link svg {
   flex-shrink: 0;
   transition: transform 160ms var(--ease-spring);

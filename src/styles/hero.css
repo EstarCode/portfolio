@@ -236,9 +236,13 @@
    Responsive
    ============================================================= */
 @media (max-width: 768px) {
+  .hero {
+    padding-top: 2.5rem;
+  }
+
   .hero-editorial-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
   /* Photo column: natural width, centered on mobile */
