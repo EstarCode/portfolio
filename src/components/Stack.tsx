@@ -86,10 +86,10 @@ export function Stack({ p }: { p: Profile }) {
           if (list.length === 0) return null;
           return (
             <div key={cat} className="stack-group">
-              <h4 className="stack-group-title">
+              <h3 className="stack-group-title">
                 {getCategoryIcon(cat)}
                 <span>{cat}</span>
-              </h4>
+              </h3>
               <div className="stack-pills">
                 {list.map((s) => (
                   <span key={s} className="stack-pill">

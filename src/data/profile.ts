@@ -145,7 +145,7 @@ export const profile: Profile = {
     {
       role: "Project Team Lead",
       org: "INSA Cyber Talent Program",
-      period: "July 2026 – August 2026",
+      period: "Jul 2026 – Aug 2026",
       points: [
         "Led a five-member team in designing and developing the EthioFarm mobile application.",
         "Coordinated team responsibilities, development activities, and project execution.",

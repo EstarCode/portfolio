@@ -228,7 +228,7 @@ export function Contact({ p }: { p: Profile }) {
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                <h4 className="feedback-title">Message Sent Successfully</h4>
+                <h3 className="feedback-title">Message Sent Successfully</h3>
               </div>
               <p className="feedback-desc">
                 Thank you for reaching out. I'll get back to you shortly.

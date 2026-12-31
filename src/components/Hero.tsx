@@ -64,7 +64,7 @@ export function Hero({ p }: { p: Profile }) {
             aria-label={
               canToggle
                 ? `Portrait photo ${displayedIdx + 1} of ${photos.length}. Click or tap to toggle alternative portrait.`
-                : `${p.name || "Abraham Tiruneh"} portrait photo.`
+                : undefined
             }
             onKeyDown={
               canToggle

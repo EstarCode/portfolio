@@ -79,10 +79,12 @@
     color var(--duration-fast) ease;
 }
 
-.project-card:hover .project-icon-badge {
-  background: var(--bg);
-  border-color: var(--line-strong);
-  color: var(--ink);
+@media (hover: hover) {
+  .project-card:hover .project-icon-badge {
+    background: var(--bg);
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
 }
 
 .project-title-block {

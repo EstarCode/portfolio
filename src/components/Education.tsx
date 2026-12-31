@@ -118,7 +118,7 @@ export function EducationSection({ education, certificates }: EducationProps) {
         >
           <div className="cert-showcase-header">
             <div className="cert-header-left">
-              <h4 className="cert-showcase-title">Certifications</h4>
+              <h3 className="cert-showcase-title">Certifications</h3>
               <span className="cert-counter">
                 {activeCertIdx + 1} / {safeCerts.length}
               </span>
