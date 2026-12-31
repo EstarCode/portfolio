@@ -14,7 +14,7 @@
   --neutral-900: #18181b;
   --neutral-950: #09090b;
 
-  --emerald-600: #059669;
+  --emerald-700: #047857;
   --emerald-50: #ecfdf5;
 
   /* Semantic Roles - Pure Bright White */
@@ -26,7 +26,7 @@
   --ink: #09090b;
   --ink-secondary: #27272a;
   --muted: #52525b;
-  --muted-light: #71717a;
+  --muted-light: #686872;
   
   --line: #e4e4e7;
   --line-strong: #d4d4d8;
@@ -35,7 +35,7 @@
   --accent-light: #27272a;
   --on-accent: #ffffff;
   
-  --status-live: #059669;
+  --status-live: #047857;
   --status-live-bg: #ecfdf5;
   --status-live-border: #a7f3d0;
 

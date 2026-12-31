@@ -131,7 +131,7 @@
 
 .project-category {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--muted);
   background: var(--bg-subtle);
@@ -195,7 +195,7 @@
 
 .project-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 500;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
@@ -275,7 +275,7 @@
   align-items: center;
   gap: 0.3rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--status-live);
   background: var(--status-live-bg);

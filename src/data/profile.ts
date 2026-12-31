@@ -31,7 +31,7 @@ export const profile: Profile = {
     paragraphs: [
       "I grew up in Ethiopia with a deep curiosity about how things work — systems, structures, and ideas. Long before I wrote my first line of code, I was asking how technology could lift communities and push what is possible.",
       "Earning a place at Haddis Alemayehu Special Boarding School was the turning point of my early years. Competing alongside Ethiopia's sharpest students built intellectual discipline and a foundation in mathematics, physics, and computational thinking.",
-      "Today I am a third-year Software Engineering student at Addis Ababa Science and Technology University — founding Finkison AI to broaden access to quality education, building EthioFarm under INSA's Cyber Talent Track to protect smallholder farmers, and conducting aerospace research at SSGI.",
+      "Today I am a third-year Software Engineering student at Addis Ababa Science and Technology University — founding Finkison AI to broaden access to quality education, having led EthioFarm under INSA's Cyber Talent Program to protect smallholder farmers, and conducting aerospace research at SSGI.",
       "My focus is the intersection of artificial intelligence, scalable infrastructure, and aerospace — building systems that empower the next generation across Africa.",
     ],
   },
@@ -109,7 +109,7 @@ export const profile: Profile = {
       period: "Oct 2026 – Present",
       points: [
         "Mentor 42+ students in Python and Django through online instruction and hands-on practical sessions.",
-        "Explain backend development, database integration, application architecture, and debugging through in-person practical hands-on exercises and online sessions.",
+        "Explain backend development, database integration, application architecture, and debugging through in-person practical exercises.",
       ],
     },
     {
@@ -118,8 +118,8 @@ export const profile: Profile = {
       period: "Nov 2025 – Present",
       location: "Addis Ababa, Ethiopia",
       points: [
-        "Participated in a technical internship at iCog Labs, gaining exposure to research-oriented computing and advanced technology initiatives.",
-        "Joined the Quantum Computing team to explore quantum computing concepts and participate in collaborative technical activities.",
+        "Gain exposure to research-oriented computing and advanced technology initiatives through a technical internship at iCog Labs.",
+        "Work with the Quantum Computing team to explore quantum computing concepts and participate in collaborative technical activities.",
       ],
     },
     {
@@ -139,7 +139,7 @@ export const profile: Profile = {
       period: "Sep 2026 – Dec 2026",
       points: [
         "Led a team of 20+ members in the Generative AI track.",
-        "Led the collaborative development of CampusMind AI, coordinating team contributions and project activities.",
+        "Directed the collaborative development of CampusMind AI, coordinating team contributions and project activities.",
       ],
     },
     {

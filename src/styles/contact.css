@@ -89,7 +89,11 @@
 }
 
 .form-char-counter.is-warning {
-  color: #d97706;
+  color: #b45309;
+}
+
+[data-theme="dark"] .form-char-counter.is-warning {
+  color: #fbbf24;
 }
 
 .form-actions-row {
@@ -119,7 +123,7 @@
   border-radius: 6px;
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #dc2626;
+  color: #b91c1c;
   font-size: 0.825rem;
   line-height: 1.5;
 }
