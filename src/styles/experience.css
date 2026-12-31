@@ -28,6 +28,11 @@
   box-shadow: 0 0 0 3px var(--bg);
 }
 
+.timeline-item.is-current::before {
+  border-color: var(--status-live);
+  background: var(--status-live-bg);
+}
+
 .timeline-meta {
   display: flex;
   align-items: baseline;

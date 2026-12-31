@@ -10,8 +10,9 @@ export function Experience({ jobs }: { jobs?: Job[] }) {
       <ul className="timeline" role="list">
         {safeJobs.map((j, idx) => {
           const points = Array.isArray(j.points) ? j.points : [];
+          const isCurrent = /\bpresent\b/i.test(j.period || "");
           return (
-            <li key={(j.org || "") + idx} className="timeline-item">
+            <li key={(j.org || "") + idx} className={`timeline-item${isCurrent ? " is-current" : ""}`}>
               <div className="timeline-meta">
                 <span className="timeline-org">{j.org}</span>
                 {j.period && <span className="timeline-period">{j.period}</span>}

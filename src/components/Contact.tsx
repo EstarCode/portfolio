@@ -29,11 +29,15 @@ export function Contact({ p }: { p: Profile }) {
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ name?: boolean; email?: boolean; message?: boolean }>({});
   const [lastSubmitTime, setLastSubmitTime] = useState(0);
 
   // Clear error state whenever user starts editing any field
-  const clearErrorIfNeeded = () => {
+  const clearErrorIfNeeded = (field?: "name" | "email" | "message") => {
     if (status === "error") { setStatus("idle"); setErrorMessage(""); }
+    if (field && fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: false }));
+    }
   };
 
   const copyTimeoutRef = useRef<number | undefined>(undefined);
@@ -125,6 +129,11 @@ export function Contact({ p }: { p: Profile }) {
     const trimmedMsg = message.trim();
 
     if (!trimmedName || trimmedName.length < 2 || !trimmedEmail || !trimmedMsg) {
+      setFieldErrors({
+        name: !trimmedName || trimmedName.length < 2,
+        email: !trimmedEmail,
+        message: !trimmedMsg,
+      });
       if (trimmedName.length === 1) {
         setErrorMessage("Please enter your full name (at least 2 characters).");
       } else {
@@ -136,11 +145,13 @@ export function Contact({ p }: { p: Profile }) {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(trimmedEmail)) {
+      setFieldErrors({ email: true });
       setErrorMessage("Please enter a valid email address.");
       setStatus("error");
       return;
     }
 
+    setFieldErrors({});
     setStatus("sending");
     setErrorMessage("");
 
@@ -271,8 +282,9 @@ export function Contact({ p }: { p: Profile }) {
                     type="text"
                     placeholder="Your name"
                     value={senderName}
-                    onChange={(e) => { setSenderName(e.target.value); clearErrorIfNeeded(); }}
+                    onChange={(e) => { setSenderName(e.target.value); clearErrorIfNeeded("name"); }}
                     required
+                    aria-invalid={fieldErrors.name || undefined}
                     maxLength={100}
                     autoComplete="name"
                     disabled={status === "sending"}
@@ -286,8 +298,9 @@ export function Contact({ p }: { p: Profile }) {
                     type="email"
                     placeholder="your.email@example.com"
                     value={senderEmail}
-                    onChange={(e) => { setSenderEmail(e.target.value); clearErrorIfNeeded(); }}
+                    onChange={(e) => { setSenderEmail(e.target.value); clearErrorIfNeeded("email"); }}
                     required
+                    aria-invalid={fieldErrors.email || undefined}
                     maxLength={100}
                     autoComplete="email"
                     disabled={status === "sending"}
@@ -316,7 +329,7 @@ export function Contact({ p }: { p: Profile }) {
                   <label htmlFor="contact-message">Message</label>
                   <span
                     className={`form-char-counter ${msgCharsLeft < 100 ? "is-warning" : ""}`}
-                    aria-live="polite"
+                    aria-live={msgCharsLeft <= 100 ? "polite" : "off"}
                     aria-label={`${msgCharsLeft} characters remaining`}
                   >
                     {msgCharsLeft}
@@ -327,8 +340,9 @@ export function Contact({ p }: { p: Profile }) {
                   rows={5}
                   placeholder="Your message..."
                   value={message}
-                  onChange={(e) => { setMessage(e.target.value); clearErrorIfNeeded(); }}
+                  onChange={(e) => { setMessage(e.target.value); clearErrorIfNeeded("message"); }}
                   required
+                  aria-invalid={fieldErrors.message || undefined}
                   maxLength={MAX_MSG}
                   disabled={status === "sending"}
                   className="form-textarea"
@@ -337,7 +351,15 @@ export function Contact({ p }: { p: Profile }) {
 
               {status === "error" && errorMessage && (
                 <div className="form-error-alert" role="alert">
-                  {errorMessage}
+                  <span>{errorMessage}</span>
+                  {recipientEmail && senderName.trim().length >= 2 && senderEmail.trim() && message.trim() && (
+                    <a
+                      href={`mailto:${recipientEmail}?subject=${encodeURIComponent(subject.trim() || `Portfolio Message from ${senderName.trim()}`)}&body=${encodeURIComponent(`${message.trim()}\n\n— ${senderName.trim()} (${senderEmail.trim()})`)}`}
+                      className="form-error-fallback-link"
+                    >
+                      Open in your email app instead
+                    </a>
+                  )}
                 </div>
               )}
 

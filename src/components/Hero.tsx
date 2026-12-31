@@ -109,7 +109,9 @@ export function Hero({ p }: { p: Profile }) {
             })}
           </div>
           {canToggle && (
-            <span className="hero-photo-tap-hint" aria-hidden="true">Tap to toggle</span>
+            <span className="hero-photo-tap-hint" aria-hidden="true">
+              {displayedIdx + 1} / {photos.length} · Click or tap to switch
+            </span>
           )}
         </div>
 

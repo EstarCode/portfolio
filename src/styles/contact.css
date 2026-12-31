@@ -77,6 +77,16 @@
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
 }
 
+.form-input[aria-invalid="true"],
+.form-textarea[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+[data-theme="dark"] .form-input[aria-invalid="true"],
+[data-theme="dark"] .form-textarea[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
 /* Character counter for message textarea */
 .form-label-row {
   display: flex;
@@ -124,6 +134,9 @@
 }
 
 .form-error-alert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
   padding: 0.65rem 0.85rem;
   border-radius: 6px;
   background: rgba(239, 68, 68, 0.08);
@@ -131,6 +144,14 @@
   color: #b91c1c;
   font-size: 0.825rem;
   line-height: 1.5;
+}
+
+.form-error-fallback-link {
+  align-self: flex-start;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 [data-theme="dark"] .form-error-alert {

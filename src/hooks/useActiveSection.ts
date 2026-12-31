@@ -1,14 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 /** Returns the id of the section currently crossing the upper part of the viewport. */
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string>("");
-  // Stabilise the ids reference — only reconnect observer when the list actually changes
-  const idsRef = useRef(ids);
   const idKey = ids.join(",");
-  if (idsRef.current.join(",") !== idKey) {
-    idsRef.current = ids;
-  }
 
   useEffect(() => {
     const list = idKey.split(",").filter(Boolean);
@@ -18,39 +13,38 @@ export function useActiveSection(ids: string[]) {
 
     if (els.length === 0) return;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        // When scrolled to the very top (Hero region), clear active navigation state
-        if (window.scrollY < 120) {
-          setActive("");
-          return;
+    const updateActive = () => {
+      if (window.scrollY < 120) {
+        setActive("");
+        return;
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 60
+      ) {
+        const lastId = list[list.length - 1];
+        if (lastId) setActive(lastId);
+        return;
+      }
+      // Pick the furthest-down section whose top has crossed the upper 35% trigger line
+      // (avoids intersectionRatio bias where short sections overtake tall ones prematurely)
+      const triggerY = Math.max(110, window.innerHeight * 0.35);
+      let current = "";
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = el.id;
         }
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-15% 0px -50% 0px" }
-    );
+      }
+      setActive(current);
+    };
 
-    els.forEach((e) => io.observe(e));
+    updateActive();
 
-    // Throttled scroll listener: clears active section at top and catches bottom-of-page
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          if (window.scrollY < 120) {
-            setActive("");
-          } else if (
-            window.innerHeight + window.scrollY >=
-            document.documentElement.scrollHeight - 60
-          ) {
-            const lastId = list[list.length - 1];
-            if (lastId) setActive(lastId);
-          }
+          updateActive();
           ticking = false;
         });
         ticking = true;
@@ -58,10 +52,11 @@ export function useActiveSection(ids: string[]) {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
 
     return () => {
-      io.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, [idKey]);
 

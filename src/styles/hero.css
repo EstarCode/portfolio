@@ -138,15 +138,10 @@
   color: var(--muted-light);
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   letter-spacing: 0.03em;
-  display: none;
+  display: block;
   text-align: center;
   width: 100%;
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .hero-photo-tap-hint {
-    display: block;
-  }
+  opacity: 0.85;
 }
 
 /* =============================================================

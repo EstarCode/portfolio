@@ -248,3 +248,51 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* =============================================================
+   PRINT / PDF RESUME LAYOUT
+   ============================================================= */
+@media print {
+  :root, [data-theme="dark"] {
+    --bg: #ffffff;
+    --bg-subtle: #ffffff;
+    --panel: #ffffff;
+    --ink: #000000;
+    --ink-secondary: #18181b;
+    --muted: #3f3f46;
+    --muted-light: #52525b;
+    --line: #d4d4d8;
+    --line-strong: #a1a1aa;
+  }
+
+  .site-header,
+  .skip,
+  .actions,
+  .hero-photo-tap-hint,
+  .cert-nav-btns,
+  .cert-progress-track,
+  .cert-dots,
+  .cert-verify,
+  .contact-form-col,
+  .footer-top-btn,
+  .channel-arrow {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  section {
+    padding: 1.75rem 0 0;
+  }
+
+  .project-card,
+  .stack-group,
+  .timeline-item,
+  .cert-showcase {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

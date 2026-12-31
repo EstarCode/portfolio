@@ -14,10 +14,13 @@ export function EducationSection({ education, certificates }: EducationProps) {
   const [activeCertIdx, setActiveCertIdx] = useState(0);
   const [certImgFailed, setCertImgFailed] = useState<Record<string, boolean>>({});
   const [isPaused, setIsPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [lightboxCert, setLightboxCert] = useState<Certificate | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   const hasCerts = safeCerts.length > 0;
   const currentCert = hasCerts ? safeCerts[activeCertIdx] ?? safeCerts[0] ?? null : null;
+  const effectivePaused = isPaused || userPaused || Boolean(lightboxCert);
 
   useEffect(() => {
     if (activeCertIdx >= safeCerts.length && safeCerts.length > 0) {
@@ -25,8 +28,19 @@ export function EducationSection({ education, certificates }: EducationProps) {
     }
   }, [safeCerts.length, activeCertIdx]);
 
+  // Preload certificate images so slide transitions do not flash empty space
   useEffect(() => {
-    if (safeCerts.length <= 1 || isPaused) return;
+    if (typeof Image === "undefined") return;
+    safeCerts.forEach((cert) => {
+      if (cert.image) {
+        const img = new Image();
+        img.src = cert.image;
+      }
+    });
+  }, [safeCerts]);
+
+  useEffect(() => {
+    if (safeCerts.length <= 1 || effectivePaused) return;
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
@@ -39,8 +53,18 @@ export function EducationSection({ education, certificates }: EducationProps) {
 
     return () => clearInterval(interval);
     // Intentionally excludes activeCertIdx: restarting on every manual nav
-    // would fire the timer immediately after a click. isPaused already pauses it.
-  }, [safeCerts.length, isPaused]);
+    // would fire the timer immediately after a click. effectivePaused pauses it.
+  }, [safeCerts.length, effectivePaused]);
+
+  // Close certificate lightbox on Escape
+  useEffect(() => {
+    if (!lightboxCert) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxCert(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxCert]);
 
   const handlePrev = () => {
     setActiveCertIdx((prev) => (prev === 0 ? safeCerts.length - 1 : prev - 1));
@@ -102,7 +126,7 @@ export function EducationSection({ education, certificates }: EducationProps) {
       {/* Certificates — Auto-advancing showcase with manual controls */}
       {hasCerts && currentCert && (
         <div
-          className="cert-showcase"
+          className={`cert-showcase${effectivePaused ? " is-paused" : ""}`}
           role="region"
           aria-roledescription="carousel"
           aria-label="Certifications"
@@ -124,6 +148,27 @@ export function EducationSection({ education, certificates }: EducationProps) {
               </span>
             </div>
             <div className="cert-nav-btns">
+              {safeCerts.length > 1 && (
+                <button
+                  type="button"
+                  className="cert-nav-btn"
+                  onClick={() => setUserPaused((v) => !v)}
+                  aria-pressed={userPaused}
+                  aria-label={userPaused ? "Resume slideshow" : "Pause slideshow"}
+                  title={userPaused ? "Resume slideshow" : "Pause slideshow"}
+                >
+                  {userPaused ? (
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                  ) : (
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="4" width="4" height="16" />
+                      <rect x="14" y="4" width="4" height="16" />
+                    </svg>
+                  )}
+                </button>
+              )}
               <button
                 type="button"
                 className="cert-nav-btn"
@@ -155,25 +200,44 @@ export function EducationSection({ education, certificates }: EducationProps) {
             onTouchEnd={handleTouchEnd}
           >
             {!certImgFailed[currentCert.image] && currentCert.image ? (
-              <a
-                href={currentCert.verifyUrl || currentCert.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`cert-img-link ${currentCert.verifyUrl ? "is-verify" : "is-preview"}`}
-                title={currentCert.verifyUrl ? "Verify official credential (opens in new tab)" : "View full certificate (opens in new tab)"}
-                aria-label={`View full certificate for ${currentCert.title} (opens in new tab)`}
-              >
-                <img
-                  key={currentCert.image + activeCertIdx}
-                  src={currentCert.image}
-                  alt={`${currentCert.title} — ${currentCert.issuer} certificate`}
-                  loading="lazy"
-                  className="cert-img"
-                  onError={() =>
-                    setCertImgFailed((prev) => ({ ...prev, [currentCert.image]: true }))
-                  }
-                />
-              </a>
+              currentCert.verifyUrl ? (
+                <a
+                  href={currentCert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cert-img-link is-verify"
+                  title="Verify official credential (opens in new tab)"
+                  aria-label={`Verify official credential for ${currentCert.title} (opens in new tab)`}
+                >
+                  <img
+                    key={currentCert.image + activeCertIdx}
+                    src={currentCert.image}
+                    alt={`${currentCert.title} — ${currentCert.issuer} certificate`}
+                    className="cert-img"
+                    onError={() =>
+                      setCertImgFailed((prev) => ({ ...prev, [currentCert.image]: true }))
+                    }
+                  />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="cert-img-link is-preview"
+                  onClick={() => setLightboxCert(currentCert)}
+                  title="View enlarged certificate"
+                  aria-label={`Enlarge ${currentCert.title} certificate`}
+                >
+                  <img
+                    key={currentCert.image + activeCertIdx}
+                    src={currentCert.image}
+                    alt={`${currentCert.title} — ${currentCert.issuer} certificate`}
+                    className="cert-img"
+                    onError={() =>
+                      setCertImgFailed((prev) => ({ ...prev, [currentCert.image]: true }))
+                    }
+                  />
+                </button>
+              )
             ) : (
               <div className="cert-fallback">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -220,25 +284,75 @@ export function EducationSection({ education, certificates }: EducationProps) {
                   />
                 ))}
               </div>
-              <a
-                href={currentCert.verifyUrl || currentCert.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cert-verify"
-                title={currentCert.verifyUrl ? "Verify official credential" : "View credential image"}
-                aria-label={`Verify credential for ${currentCert.title} (opens in new tab)`}
-              >
-                {currentCert.verifyUrl ? "Verify" : "View Credential"}
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
+              {currentCert.verifyUrl ? (
+                <a
+                  href={currentCert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cert-verify"
+                  title="Verify official credential"
+                  aria-label={`Verify credential for ${currentCert.title} (opens in new tab)`}
+                >
+                  Verify
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="cert-verify"
+                  onClick={() => setLightboxCert(currentCert)}
+                  aria-label={`View full certificate for ${currentCert.title}`}
+                >
+                  View Credential
+                </button>
+              )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* In-page Lightbox Modal for certificate inspection */}
+      {lightboxCert && (
+        <div
+          className="cert-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightboxCert.title} certificate preview`}
+          onClick={() => setLightboxCert(null)}
+        >
+          <div className="cert-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <div className="cert-lightbox-header">
+              <div>
+                <p className="cert-title">{lightboxCert.title}</p>
+                <p className="cert-issuer">
+                  {lightboxCert.issuer}
+                  {lightboxCert.date && ` · ${lightboxCert.date}`}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="cert-nav-btn"
+                onClick={() => setLightboxCert(null)}
+                aria-label="Close certificate preview"
+                autoFocus
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+            <img
+              src={lightboxCert.image}
+              alt={`${lightboxCert.title} — ${lightboxCert.issuer} certificate`}
+              className="cert-lightbox-img"
+            />
           </div>
         </div>
       )}
     </Section>
   );
 }
-
