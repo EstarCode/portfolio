@@ -76,7 +76,7 @@
 }
 
 .cert-counter {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--muted);

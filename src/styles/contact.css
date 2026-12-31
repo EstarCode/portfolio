@@ -53,6 +53,11 @@
   touch-action: manipulation;
 }
 
+.form-input::placeholder, .form-textarea::placeholder {
+  color: var(--muted-light);
+  opacity: 1;
+}
+
 /* iOS auto-zoom prevention: font-size < 16px triggers zoom on input focus.
    Force at least 16px on touch-primary devices. */
 @media (hover: none) and (pointer: coarse) {
@@ -81,7 +86,7 @@
 }
 
 .form-char-counter {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.7rem;
   font-weight: 500;
   color: var(--muted-light);
@@ -232,7 +237,7 @@
 }
 
 .channel-handle {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
   color: var(--muted);
   overflow: hidden;

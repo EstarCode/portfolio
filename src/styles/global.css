@@ -165,6 +165,15 @@ button {
   font-size: 0.9rem;
 }
 
+[data-theme="dark"] .error-fallback-card {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+[data-theme="dark"] .error-fallback-title {
+  color: #fca5a5;
+}
+
 /* =============================================================
    FOOTER
    ============================================================= */
