@@ -53,18 +53,20 @@
   transition: transform 140ms var(--ease-spring);
 }
 
-.cert-nav-btn:first-child:hover svg {
-  transform: translateX(-1px);
-}
+@media (hover: hover) {
+  .cert-nav-btn:first-child:hover svg {
+    transform: translateX(-1px);
+  }
 
-.cert-nav-btn:last-child:hover svg {
-  transform: translateX(1px);
-}
+  .cert-nav-btn:last-child:hover svg {
+    transform: translateX(1px);
+  }
 
-.cert-nav-btn:hover {
-  background: var(--bg);
-  border-color: var(--line-strong);
-  color: var(--ink);
+  .cert-nav-btn:hover {
+    background: var(--bg);
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
 }
 
 @media (hover: none) {
@@ -163,13 +165,13 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.08);
   display: flex;
   gap: 2px;
 }
 
 [data-theme="dark"] .cert-progress-track {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .cert-segment {
@@ -221,8 +223,10 @@
 }
 
 .cert-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
   margin: 0 0 0.2rem;
 }
@@ -272,9 +276,11 @@
   min-height: 28px;
 }
 
-.cert-dot:hover {
-  background: var(--ink-secondary);
-  transform: scale(1.2);
+@media (hover: hover) {
+  .cert-dot:hover {
+    background: var(--ink-secondary);
+    transform: scale(1.2);
+  }
 }
 
 .cert-dot.active {

@@ -15,11 +15,6 @@
   padding-bottom: 0;
 }
 
-[data-theme="dark"] .timeline-item::before {
-  background: var(--bg);
-  box-shadow: 0 0 0 3px var(--bg);
-}
-
 .timeline-item::before {
   content: "";
   position: absolute;
@@ -51,8 +46,10 @@
 }
 
 .timeline-org {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
   overflow-wrap: break-word;
 }
@@ -85,7 +82,7 @@
 
 .timeline-detail {
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--ink-secondary);
   line-height: 1.6;
   margin: 0.35rem 0 0;
 }

@@ -9,7 +9,7 @@
   padding: 1.1rem 1.25rem;
   background: var(--bg-subtle);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .stack-group-title {
@@ -41,21 +41,21 @@
   font-size: 0.72rem;
   font-weight: 500;
   padding: 0.18rem 0.55rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--ink-secondary);
   border: 1px solid var(--line);
   transition: color var(--duration-fast) ease,
-              border-color var(--duration-fast) ease,
-              transform var(--duration-fast) ease;
+              border-color var(--duration-fast) ease;
   /* Prevent 300ms tap delay */
   touch-action: manipulation;
 }
 
-.stack-pill:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .stack-pill:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
 }
 
 /* Touch active feedback — hover never fires on touch devices */
