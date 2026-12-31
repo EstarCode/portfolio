@@ -3,8 +3,8 @@ import type { Profile } from "../types";
 export const profile: Profile = {
   name: "Abraham Tiruneh",
   title: "Full-Stack Developer",
-  headline: "Full-Stack & Systems Developer",
-  availability: "Available for projects & full-time roles",
+  headline: "Full-Stack Developer",
+  availability: "Available for projects",
   bio: "Building production-grade web and mobile applications, distributed backend systems, and AI-integrated platforms.",
 
   photos: [
@@ -113,17 +113,6 @@ export const profile: Profile = {
       ],
     },
     {
-      role: "Team Leader",
-      org: "INSA — Cyber Talent Development Track",
-      period: "Jul 2026 – Present",
-      location: "Addis Ababa, Ethiopia",
-      points: [
-        "Lead software engineering and architectural initiatives under Ethiopia's national Cyber Talent Development Track.",
-        "Architected and implemented EthioFarm end-to-end, including mobile application, backend microservices, and telemetry pipelines.",
-        "Standardized API contracts, relational schemas, and asynchronous communication patterns across project teams.",
-      ],
-    },
-    {
       role: "Intern",
       org: "iCog Labs",
       period: "Nov 2025 – Present",
@@ -156,7 +145,7 @@ export const profile: Profile = {
     {
       role: "Project Team Lead",
       org: "INSA Cyber Talent Program",
-      period: "Oct 2025 – May 2026",
+      period: "July 2026 – August 2026",
       points: [
         "Led a five-member team in designing and developing the EthioFarm mobile application.",
         "Coordinated team responsibilities, development activities, and project execution.",
